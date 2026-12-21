@@ -123,8 +123,12 @@ TreeExecutionServer::TreeExecutionServer(const rclcpp::Node::SharedPtr& node)
 
 TreeExecutionServer::~TreeExecutionServer()
 {
-  // The execute loop stops once rclcpp is shut down. A joinable std::thread left
-  // in the destructor would call std::terminate.
+  // A joinable std::thread left in the destructor would call std::terminate.
+  waitForTreeExecution();
+}
+
+void TreeExecutionServer::waitForTreeExecution()
+{
   if(p_->action_thread.joinable())
   {
     p_->action_thread.join();

@@ -84,6 +84,14 @@ public:
 
 protected:
   /**
+   * @brief Waits until the thread that executes the tree has finished.
+   * Call it in the destructor of a derived class that owns objects used by the
+   * tree (loggers, publishers): the base destructor runs after they are gone.
+   * The execution stops on its own once rclcpp is shut down.
+   */
+  void waitForTreeExecution();
+
+  /**
    * @brief Callback invoked when a goal is received and before the tree is created.
    * If it returns false, the goal will be rejected.
   */
