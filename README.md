@@ -27,6 +27,20 @@ Note that this library is compatible **only** with:
 - **BT.CPP** 4.6 or newer.
 - **ROS2** Humble or newer.
 
+## Branch `jazzy` (Robo-Friends-Tech fork)
+
+This branch is the upstream `humble` branch, built and tested on **ROS 2 Jazzy**
+(Ubuntu 24.04, `ros-jazzy-behaviortree-cpp` 4.11). The upstream code already
+supports Jazzy (`RCLCPP_VERSION_GTE(28, 0, 0)` in `bt_service_node.hpp`).
+Changes against `humble`:
+
+- CI runs on Jazzy / Ubuntu Noble.
+- Unused parameters in public headers are marked `[[maybe_unused]]`, so packages
+  that include them build without warnings under `-Wall -Wextra`.
+- ROS documentation links point to Jazzy.
+
+Not released in the Jazzy apt repository: build it from source in the workspace.
+
 Additionally, check **plugins.hpp** to see how to learn how to
 wrap your Nodes into plugins that can be loaded at run-time.
 

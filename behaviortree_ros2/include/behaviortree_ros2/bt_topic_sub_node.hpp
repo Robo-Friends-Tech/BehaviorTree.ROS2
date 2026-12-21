@@ -30,7 +30,7 @@ namespace BT
 /**
  * @brief Abstract class to wrap a Topic subscriber.
  * Considering the example in the tutorial:
- * https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html
+ * https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html
  *
  * The corresponding wrapper would be:
  *

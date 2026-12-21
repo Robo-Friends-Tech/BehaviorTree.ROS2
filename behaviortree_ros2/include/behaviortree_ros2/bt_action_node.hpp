@@ -63,7 +63,7 @@ inline const char* toStr(const ActionNodeErrorCode& err)
  * @brief Abstract class to wrap rclcpp_action::Client<>
  *
  * For instance, given the type AddTwoInts described in this tutorial:
- * https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Cpp.html
+ * https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Writing-an-Action-Server-Client/Cpp.html
  *
  * the corresponding wrapper would be:
  *

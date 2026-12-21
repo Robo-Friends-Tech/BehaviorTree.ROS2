@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches:
-      - humble
+      - jazzy
 
 jobs:
   build_and_test:
@@ -11,11 +11,11 @@ jobs:
     env:
       ROS_DISTRO: ${{ matrix.ros_distro }}
     container:
-      image: rostooling/setup-ros-docker:ubuntu-jammy-latest
+      image: rostooling/setup-ros-docker:ubuntu-noble-latest
     strategy:
       fail-fast: false
       matrix:
-          ros_distro: [humble]
+          ros_distro: [jazzy]
     steps:
     - name: Build and run tests
       id: action-ros-ci

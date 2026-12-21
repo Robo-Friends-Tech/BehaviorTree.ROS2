@@ -44,8 +44,9 @@ public:
     logger_cout_ = std::make_shared<BT::StdCoutLogger>(tree);
   }
 
-  std::optional<std::string> onTreeExecutionCompleted(BT::NodeStatus status,
-                                                      bool was_cancelled) override
+  std::optional<std::string>
+  onTreeExecutionCompleted([[maybe_unused]] BT::NodeStatus status,
+                           [[maybe_unused]] bool was_cancelled) override
   {
     // NOT really needed, even if logger_cout_ may contain a dangling pointer of the tree
     // at this point

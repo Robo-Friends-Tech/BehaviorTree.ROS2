@@ -160,7 +160,7 @@ void RegisterPlugins(bt_server::Params& params, BT::BehaviorTreeFactory& factory
 }
 
 void RegisterBehaviorTrees(bt_server::Params& params, BT::BehaviorTreeFactory& factory,
-                           rclcpp::Node::SharedPtr node)
+                           [[maybe_unused]] rclcpp::Node::SharedPtr node)
 {
   for(const auto& tree_dir : params.behavior_trees)
   {

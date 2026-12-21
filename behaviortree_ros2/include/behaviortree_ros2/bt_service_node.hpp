@@ -56,7 +56,7 @@ inline const char* toStr(const ServiceNodeErrorCode& err)
  * @brief Abstract class use to wrap rclcpp::Client<>
  *
  * For instance, given the type AddTwoInts described in this tutorial:
- * https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
+ * https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
  *
  * the corresponding wrapper would be:
  *
