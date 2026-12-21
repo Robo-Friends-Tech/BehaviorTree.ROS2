@@ -32,6 +32,22 @@
 namespace
 {
 static const auto kLogger = rclcpp::get_logger("bt_action_server");
+
+// Sends a goal result. After Ctrl+C the goal no longer exists and rclcpp_action throws,
+// which would abort the whole process. The goal handle still reaches its terminal state
+// (it changes state before publishing), so its destructor does not publish again.
+template <class SendResult>
+void sendResultSafely(SendResult&& send_result)
+{
+  try
+  {
+    send_result();
+  }
+  catch(const std::runtime_error& ex)
+  {
+    RCLCPP_WARN(kLogger, "Action result not sent: %s", ex.what());
+  }
+}
 }
 
 namespace BT
@@ -106,7 +122,14 @@ TreeExecutionServer::TreeExecutionServer(const rclcpp::Node::SharedPtr& node)
 }
 
 TreeExecutionServer::~TreeExecutionServer()
-{}
+{
+  // The execute loop stops once rclcpp is shut down. A joinable std::thread left
+  // in the destructor would call std::terminate.
+  if(p_->action_thread.joinable())
+  {
+    p_->action_thread.join();
+  }
+}
 
 void TreeExecutionServer::executeRegistration()
 {
@@ -265,7 +288,18 @@ void TreeExecutionServer::execute(
   {
     action_result->return_message = std::string("Behavior Tree exception:") + ex.what();
     RCLCPP_ERROR(kLogger, action_result->return_message.c_str());
-    goal_handle->abort(action_result);
+    sendResultSafely([&] { goal_handle->abort(action_result); });
+    return;
+  }
+
+  // On shutdown (Ctrl+C) the loop exits with the tree still RUNNING.
+  if(!rclcpp::ok())
+  {
+    // No virtual hooks here: this may run while a derived class is being destroyed.
+    p_->tree.haltTree();
+    RCLCPP_WARN(kLogger, "Shutdown: Behavior Tree halted");
+    action_result->return_message = "Behavior Tree halted on shutdown";
+    sendResultSafely([&] { goal_handle->abort(action_result); });
     return;
   }
 
@@ -288,12 +322,12 @@ void TreeExecutionServer::execute(
   if(status == BT::NodeStatus::SUCCESS)
   {
     RCLCPP_INFO(kLogger, action_result->return_message.c_str());
-    goal_handle->succeed(action_result);
+    sendResultSafely([&] { goal_handle->succeed(action_result); });
   }
   else
   {
     RCLCPP_ERROR(kLogger, action_result->return_message.c_str());
-    goal_handle->abort(action_result);
+    sendResultSafely([&] { goal_handle->abort(action_result); });
   }
 }
 
